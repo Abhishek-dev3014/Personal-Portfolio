@@ -8,11 +8,16 @@ type ProjectsGalleryProps = {
   projects: Project[];
 };
 
+const categoryOrder = ["All", "Website", "Android App", "iOS App", "AI/ML"];
+
 export function ProjectsGallery({ projects }: ProjectsGalleryProps) {
-  const categories = useMemo(
-    () => ["All", ...new Set(projects.map((project) => project.category))],
-    [projects],
-  );
+  const categories = useMemo(() => {
+    const availableCategories = new Set(projects.map((project) => project.category));
+
+    return categoryOrder.filter(
+      (category) => category === "All" || availableCategories.has(category),
+    );
+  }, [projects]);
   const [activeCategory, setActiveCategory] = useState("All");
 
   const visibleProjects =

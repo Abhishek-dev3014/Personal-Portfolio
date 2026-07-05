@@ -148,7 +148,7 @@ export const projects: Project[] = [
     title: "UTSAV Web Platform",
     description:
       "A multi-tenant event management platform for planners, vendors, and admins with dashboards, service coordination, inventory tracking, payment flows, and PDF quotation generation.",
-    category: "Event Platform",
+    category: "Website",
     stack: [
       "Next.js 14",
       "TypeScript",
@@ -167,7 +167,7 @@ export const projects: Project[] = [
     title: "UTSAV Planner iOS",
     description:
       "A native iOS event planner app built with UIKit for managing events, budgets, inventory, vendor proposals, payments, and in-app team communication through Supabase-backed workflows.",
-    category: "iOS",
+    category: "iOS App",
     stack: ["Swift", "UIKit", "Storyboard", "Supabase", "Native iOS Architecture"],
     impact: "Published planner app for event teams",
     liveUrl: "https://apps.apple.com/in/app/utsaveventplanner/id6759706059",
@@ -179,7 +179,7 @@ export const projects: Project[] = [
     title: "UTSAV Planner Android",
     description:
       "A cross-platform planner app using Expo and React Native with event dashboards, services, vendor selection, payment tracking, budgets, push notifications, and venue-aware workflows.",
-    category: "Mobile App",
+    category: "Android App",
     stack: [
       "React Native",
       "Expo",
@@ -199,7 +199,7 @@ export const projects: Project[] = [
     title: "UTSAV Vendor iOS",
     description:
       "A vendor-facing iOS application for handling leads, event summaries, inventory, payments, portfolio management, and chat, designed for smooth day-to-day event execution.",
-    category: "iOS",
+    category: "iOS App",
     stack: ["Swift", "UIKit", "Supabase", "Storyboard", "Vendor Operations"],
     impact: "Published vendor operations app",
     liveUrl: "https://apps.apple.com/in/app/utsavvendor/id6759786273",
@@ -211,7 +211,7 @@ export const projects: Project[] = [
     title: "UTSAV Vendor Android",
     description:
       "A vendor operations app built with Expo and React Native featuring lead management, venue dashboards, event requests, inventory, payments, portfolio editing, and real-time chat.",
-    category: "Mobile App",
+    category: "Android App",
     stack: [
       "React Native",
       "Expo",
@@ -230,7 +230,7 @@ export const projects: Project[] = [
     title: "NextFramee 3D",
     description:
       "A premium marketing website for an immersive VR and architectural visualization studio, built around scroll-driven storytelling, glassmorphism, image-sequence canvas animation, and ultra-smooth motion design.",
-    category: "3D / Marketing Site",
+    category: "Website",
     stack: [
       "Next.js 16",
       "React 19",
@@ -249,7 +249,7 @@ export const projects: Project[] = [
     title: "Expense Tracker AI",
     description:
       "A full-stack personal finance platform with dashboards for transactions, budgets, goals, reports, recurring payments, split requests, and AI-assisted insights powered by a separate FastAPI + scikit-learn prediction service.",
-    category: "Fintech / Full Stack",
+    category: "AI/ML",
     stack: [
       "React",
       "Vite",
@@ -269,7 +269,7 @@ export const projects: Project[] = [
     title: "HR Workflow Designer",
     description:
       "A browser-based workflow builder for HR operations with a drag-and-drop canvas, typed node configuration, validation, simulation, autosave, and JSON import/export.",
-    category: "Frontend Tooling",
+    category: "Website",
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "React Flow"],
     impact: "Visual workflow builder with simulation",
     liveUrl: "https://tredence-omega.vercel.app/",
@@ -281,7 +281,7 @@ export const projects: Project[] = [
     title: "Car Rental Fullstack",
     description:
       "A MERN-based car rental marketplace where users can browse and book cars while owners manage listings through a responsive full stack web experience.",
-    category: "Full Stack",
+    category: "Website",
     stack: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB", "REST API"],
     impact: "Live MERN marketplace",
     liveUrl: "https://car-rental-website-eta-eight.vercel.app/",
@@ -293,7 +293,7 @@ export const projects: Project[] = [
     title: "Unauthorized Drone Detection",
     description:
       "A computer vision project using trained YOLOv8 assets and labeled drone imagery to detect unauthorized drones, with reusable dataset metadata and inference-ready weights.",
-    category: "AI / Computer Vision",
+    category: "AI/ML",
     stack: ["Python", "YOLOv8", "Roboflow", "Computer Vision", "Model Inference"],
     impact: "Computer vision model assets",
     githubUrl: "https://github.com/Abhishek-dev69/Unauthorized-Drone-Detection",
@@ -303,7 +303,7 @@ export const projects: Project[] = [
     title: "Productivity Dashboard UI",
     description:
       "A polished UIKit productivity dashboard for iOS with dynamic dark and light mode support, reusable components, premium cards, and clean programmatic layout work.",
-    category: "iOS",
+    category: "iOS App",
     stack: ["Swift", "UIKit", "Auto Layout", "Core Animation", "Dynamic UIColor"],
     impact: "Polished native UI system",
     githubUrl:
