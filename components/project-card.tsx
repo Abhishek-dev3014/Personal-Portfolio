@@ -1,64 +1,59 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useId, useRef } from "react";
+import { ArrowUpRight, X } from "lucide-react";
 import type { Project } from "@/data/site";
-import { ProjectVisual } from "@/components/project-visual";
+import { ProjectVisual } from "./project-visual";
 
-type ProjectCardProps = {
-  project: Project;
-  index?: number;
-};
-
-export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
-  const shouldReduceMotion = useReducedMotion();
+export function ProjectCard({ project }: { project: Project }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
 
   return (
-    <motion.article
-      initial={false}
-      whileHover={shouldReduceMotion ? undefined : { y: -6 }}
-      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-      className="project-card group"
-    >
-      <ProjectVisual project={project} index={index} />
-
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-3">
-          <span className="eyebrow">{project.category}</span>
-          {project.liveUrl ? <span className="project-status">Live</span> : null}
-        </div>
-
-        <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight sm:text-[1.7rem]">
-          {project.title}
+    <article className="project-card">
+      <ProjectVisual project={project} />
+      <div className="project-title">
+        <h3>
+          <button aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+            {project.title} <ArrowUpRight size={23} />
+          </button>
         </h3>
-        <p className="mt-3 line-clamp-4 text-sm leading-7 text-muted">{project.description}</p>
-
-        <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${project.title} tech stack`}>
-          {project.stack.slice(0, 4).map((item) => (
-            <li key={item} className="tech-chip">
-              {item}
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-auto flex flex-wrap gap-3 pt-6">
-          {project.liveUrl ? (
-            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="project-link-primary">
-              {project.liveLabel ?? "Live demo"}
-              <span aria-hidden="true">↗</span>
-            </a>
-          ) : null}
-          {project.githubUrl ? (
-            <a href={project.githubUrl} target="_blank" rel="noreferrer" className="project-link-secondary">
-              {project.githubLabel ?? "GitHub"}
-              <span aria-hidden="true">↗</span>
-            </a>
-          ) : (
-            <span className="project-link-disabled">
-              {project.githubLabel ?? "Private case study"}
-            </span>
-          )}
-        </div>
+        <span>{project.category}</span>
       </div>
-    </motion.article>
+      <p>{project.summary}</p>
+
+      <dialog className="project-dialog" ref={dialog} aria-labelledby={titleId}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}>
+        <div>
+          <button className="close icon-button" aria-label="Close project" onClick={() => dialog.current?.close()}>
+            <X size={20} />
+          </button>
+          <ProjectVisual project={project} />
+          <div className="project-details">
+            <p className="eyebrow">{project.category}</p>
+            <h2 id={titleId}>{project.title}</h2>
+            <p>{project.description}</p>
+            <ul className="tags" aria-label="Technology stack">
+              {project.stack.map((tool) => <li key={tool}>{tool}</li>)}
+            </ul>
+            <div className="actions">
+              {project.liveUrl && (
+                <a className="button primary" href={project.liveUrl} target="_blank" rel="noreferrer">
+                  {project.liveLabel} <ArrowUpRight size={18} />
+                </a>
+              )}
+              {project.githubUrl && (
+                <a className={`button ${project.liveUrl ? "secondary" : "primary"}`}
+                  href={project.githubUrl} target="_blank" rel="noreferrer">
+                  GitHub <ArrowUpRight size={18} />
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </article>
   );
 }

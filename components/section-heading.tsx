@@ -1,46 +1,16 @@
-"use client";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
-import { motion, useReducedMotion } from "framer-motion";
-
-type SectionHeadingProps = {
-  eyebrow: string;
-  title: string;
-  description: string;
-  align?: "left" | "center";
-};
-
-export function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  align = "left",
-}: SectionHeadingProps) {
-  const alignment = align === "center" ? "text-center items-center" : "text-left items-start";
-  const shouldReduceMotion = useReducedMotion();
-
+export function SectionHeading({ title, href, link }: { title: string; href?: string; link?: string }) {
   return (
-    <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.6 }}
-      transition={{ duration: 0.58, ease: [0.16, 1, 0.3, 1] }}
-      className={`flex max-w-3xl flex-col gap-5 ${alignment}`}
-    >
-      <motion.span
-        initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94 }}
-        whileInView={shouldReduceMotion ? undefined : { opacity: 1, scale: 1 }}
-        viewport={{ once: true, amount: 0.8 }}
-        transition={{ duration: 0.46, ease: [0.16, 1, 0.3, 1] }}
-        className="eyebrow"
-      >
-        {eyebrow}
-      </motion.span>
-      <div className="space-y-4">
-        <h2 className="font-display text-4xl font-semibold leading-[1.04] tracking-[-0.035em] sm:text-5xl">
-          {title}
-        </h2>
-        <p className="max-w-2xl text-base leading-7 text-muted sm:text-lg">{description}</p>
-      </div>
-    </motion.div>
+    <div className="section-heading">
+      <h2>
+        <svg className="star" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true">
+          <path d="M16 0v32M0 16h32M8 2.14l16 27.72M2.14 8l27.72 16M2.14 24L29.86 8M8 29.86L24 2.14" />
+        </svg>
+        {title}
+      </h2>
+      {href && <Link href={href} className="text-link">{link} <ArrowUpRight size={18} /></Link>}
+    </div>
   );
 }

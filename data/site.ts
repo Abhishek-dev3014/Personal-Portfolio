@@ -1,54 +1,43 @@
 export const siteConfig = {
   name: "Abhishek Singh",
-  title: "Mobile Application & Full Stack Developer",
-  heroLabel: "Mobile Application Developer • Full Stack Web Developer",
-  tagline: "I design and ship mobile apps, full-stack web products, and real-time systems that feel polished from the first tap.",
+  title: "Mobile & Full-Stack Developer",
   about:
-    "Mobile application developer and full-stack web developer focused on building clean, scalable, and impactful products across iOS, Android, and the web.",
+    "I’m Abhishek, a developer based in India. I build iOS apps with Swift, cross-platform apps with React Native, and the web services that connect them.",
   email: "abhishek12439525@gmail.com",
   phone: "+91 7046833865",
-  github: "https://github.com/Abhishek-dev69",
+  github: "https://github.com/Abhishek-dev3014",
   linkedin: "https://www.linkedin.com/in/abhishek-singh-3014-/",
-  location: "Available worldwide",
   resumeHref: "/resume.pdf",
-  domain: "https://personal-portfolio-px7hurph2-abhishek-singhs-projects-0879fed9.vercel.app",
+  domain: "https://personal-portfolio-mu-beryl-76.vercel.app",
 };
 
 export const navigation = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
   { href: "/experience", label: "Experience" },
-  { href: "/contact", label: "Contact" },
-];
-
-export const stats = [
-  { label: "Apps on App Store + Play Store", value: "3+" },
-  { label: "Core mobile stack", value: "Swift + React Native" },
-  { label: "Live web launches", value: "5+" },
-  { label: "Training program", value: "Apple x Infosys" },
+  { href: "/about", label: "About" },
 ];
 
 export const skillGroups = [
   {
     title: "Mobile",
-    description: "Native and cross-platform apps built for smooth, reliable delivery.",
     skills: ["Swift", "UIKit", "SwiftUI", "React Native", "Expo"],
   },
   {
     title: "Frontend",
-    description: "Responsive interfaces with clear hierarchy and polished interaction.",
     skills: ["TypeScript", "Next.js", "React", "Tailwind CSS", "Accessibility"],
   },
   {
     title: "Backend",
-    description: "Practical services for authentication, realtime data, and product APIs.",
     skills: ["Node.js", "Supabase", "PostgreSQL", "MongoDB", "REST APIs"],
   },
   {
-    title: "Product craft",
-    description: "The quality layer that turns working software into a trusted product.",
+    title: "UI & UX",
     skills: ["Performance", "Responsive UI", "Motion", "Design Systems"],
+  },
+  {
+    title: "AI & ML",
+    skills: ["Python", "FastAPI", "scikit-learn", "YOLOv8", "Roboflow"],
   },
 ];
 
@@ -64,172 +53,80 @@ export type ExperienceItem = {
 
 export const experience = [
   {
-    organization: "Infosys Limited",
-    headlineRole: "Intern (Training Program)",
-    role: "iOS App Developer",
-    period: "Mar 2026 - Mar 2026",
-    location: "Mysore, India",
-    bullets: [
-      "Participated in a 4-week internship program focused on software development and enterprise technologies.",
-      "Worked on assigned technical projects involving software development concepts and problem solving.",
-      "Collaborated with mentors and peers to design and implement solutions for assigned tasks.",
-      "Presented project outcomes and technical learnings as part of the final evaluation.",
-    ],
-  },
-  {
-    organization: "iOS Development Center (Powered by Apple & Infosys), SRMIST, Chennai",
-    role: "iOS App Developer",
-    period: "Aug 2025 - Present",
-    workMode: "On-site",
-    bullets: [
-      "Developed iOS applications using Swift, SwiftUI, and UIKit, following industry-standard iOS development practices.",
-      "Designed and implemented responsive and scalable UI components for real-world mobile applications.",
-      "Integrated Supabase for backend services including authentication, database management, and real-time data handling.",
-      "Collaborated in a professional development environment aligned with Apple and Infosys-supported training and standards.",
-    ],
-  },
-  {
     organization: "Suresh Dani’s Classes",
     headlineRole: "AI Agent Development Intern",
     role: "Mobile App Developer",
-    period: "Mar 2026 - Present",
+    period: "Mar 2026 – Present",
     workMode: "Remote",
     bullets: [
-      "Developing a cross-platform mobile application using React Native for both Android and iOS platforms.",
-      "Implementing scalable UI components and navigation flows using React Native, JavaScript, and REST APIs.",
-      "Integrating backend services to support real-time data processing and AI-driven application features.",
-      "Collaborating with the development team to design and optimize features for an educational learning platform.",
+      "Building an educational app for Android and iOS in React Native.",
+      "Developing reusable screens and navigation with JavaScript and connecting them to REST APIs.",
+      "Working with the team to integrate real-time data and AI features for learners.",
     ],
   },
- ] satisfies ExperienceItem[];
-
-export const highlights = [
-  "Designs mobile-first interfaces with clear hierarchy, polished interactions, and recruiter-friendly product storytelling.",
-  "Builds reliable app and web systems with strong attention to maintainability, real-time data, and developer experience.",
-  "Balances speed and craft, shipping thoughtful products without sacrificing accessibility, performance, or quality.",
-];
-
-export const focusAreas = [
   {
-    title: "Mobile Applications",
-    description:
-      "Native iOS and cross-platform apps with clean navigation, store-ready polish, and practical backend integration.",
-    tools: ["Swift", "UIKit", "SwiftUI", "React Native", "Expo"],
+    organization: "iOS Development Center, SRMIST",
+    role: "iOS App Developer",
+    period: "Aug 2025 – Present",
+    headlineRole: "Powered by Apple & Infosys",
+    location: "Chennai, India",
+    workMode: "On-site",
+    bullets: [
+      "Built native iOS applications using Swift, SwiftUI, and UIKit.",
+      "Designed reusable components that adapt to different screen sizes.",
+      "Integrated Supabase authentication, database access, and real-time updates.",
+    ],
   },
   {
-    title: "Full Stack Web",
-    description:
-      "Responsive web products, dashboards, and marketing sites with strong UX, fast builds, and maintainable architecture.",
-    tools: ["Next.js", "React", "Node.js", "MongoDB", "Tailwind"],
+    organization: "Infosys Limited",
+    headlineRole: "Intern (Training Program)",
+    role: "iOS App Developer",
+    period: "Mar 2026",
+    location: "Mysore, India",
+    bullets: [
+      "Completed a four-week internship in software development and enterprise technologies.",
+      "Worked with mentors and peers to design solutions for assigned projects.",
+      "Presented the projects and technical findings during the final evaluation.",
+    ],
   },
-  {
-    title: "Realtime + AI Features",
-    description:
-      "Product workflows powered by Supabase, REST APIs, push notifications, analytics, and AI-assisted experiences.",
-    tools: ["Supabase", "FastAPI", "scikit-learn", "REST APIs", "Realtime"],
-  },
-];
+] satisfies ExperienceItem[];
 
 export type Project = {
   title: string;
   description: string;
   category: string;
   stack: string[];
-  impact?: string;
+  featured?: boolean;
+  summary: string;
+  visual: "planner" | "vendor" | "planner-android" | "vendor-android" | "utsav-web"
+    | "nextframee" | "expenses" | "workflow" | "car-rental" | "drone" | "productivity";
   liveUrl?: string;
   liveLabel?: string;
   githubUrl?: string;
-  githubLabel?: string;
   imageLabel: string;
 };
 
 export const projects: Project[] = [
   {
-    title: "UTSAV Web Platform",
-    description:
-      "A multi-tenant event management platform for planners, vendors, and admins with dashboards, service coordination, inventory tracking, payment flows, and PDF quotation generation.",
-    category: "Website",
-    stack: [
-      "Next.js 14",
-      "TypeScript",
-      "Supabase",
-      "Tailwind CSS",
-      "Framer Motion",
-      "Zustand",
-    ],
-    impact: "Multi-role event operations platform",
-    liveUrl: "https://utsav-web-zeta.vercel.app/",
-    liveLabel: "Live demo",
-    imageLabel: "Premium multi-tenant event management web platform",
-    githubLabel: "Private build",
-  },
-  {
     title: "UTSAV Planner iOS",
+    visual: "planner",
+    summary: "Event planning, budgets, and vendor coordination in one iOS app.",
+    featured: true,
     description:
-      "A native iOS event planner app built with UIKit for managing events, budgets, inventory, vendor proposals, payments, and in-app team communication through Supabase-backed workflows.",
+      "Planners can compare vendor proposals, manage inventory, and follow payments against an event budget. I built the screens in UIKit and connected them to Supabase so the team can chat in the same app.",
     category: "iOS App",
     stack: ["Swift", "UIKit", "Storyboard", "Supabase", "Native iOS Architecture"],
-    impact: "Published planner app for event teams",
     liveUrl: "https://apps.apple.com/in/app/utsaveventplanner/id6759706059",
     liveLabel: "App Store",
-    imageLabel: "Native iOS planner app for event operations and coordination",
-    githubLabel: "Local project",
-  },
-  {
-    title: "UTSAV Planner Android",
-    description:
-      "A cross-platform planner app using Expo and React Native with event dashboards, services, vendor selection, payment tracking, budgets, push notifications, and venue-aware workflows.",
-    category: "Android App",
-    stack: [
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "Supabase",
-      "React Query",
-      "NativeWind",
-    ],
-    impact: "Published Android planner workflow",
-    liveUrl:
-      "https://play.google.com/store/apps/details?id=com.utsavplanner.app&pcampaignid=web_share",
-    liveLabel: "Play Store",
-    imageLabel: "Planner mobile workspace with services, budgets, and payments",
-    githubLabel: "Local project",
-  },
-  {
-    title: "UTSAV Vendor iOS",
-    description:
-      "A vendor-facing iOS application for handling leads, event summaries, inventory, payments, portfolio management, and chat, designed for smooth day-to-day event execution.",
-    category: "iOS App",
-    stack: ["Swift", "UIKit", "Supabase", "Storyboard", "Vendor Operations"],
-    impact: "Published vendor operations app",
-    liveUrl: "https://apps.apple.com/in/app/utsavvendor/id6759786273",
-    liveLabel: "App Store",
-    imageLabel: "Native iOS vendor app for leads, payments, and portfolio management",
-    githubLabel: "Local project",
-  },
-  {
-    title: "UTSAV Vendor Android",
-    description:
-      "A vendor operations app built with Expo and React Native featuring lead management, venue dashboards, event requests, inventory, payments, portfolio editing, and real-time chat.",
-    category: "Android App",
-    stack: [
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "Supabase",
-      "React Navigation",
-      "Expo Notifications",
-    ],
-    impact: "Vendor-side app for leads and payments",
-    liveUrl: "https://play.google.com/store/apps/details?id=com.utsav.vendor&pcampaignid=web_share",
-    liveLabel: "Play Store",
-    imageLabel: "Vendor mobile app for leads, venue workflows, and client communication",
-    githubLabel: "Local project",
+    imageLabel: "UTSAV Planner event dashboard and services screens on iOS",
   },
   {
     title: "NextFramee 3D",
+    visual: "nextframee",
+    summary: "A scroll-driven website for a VR and architectural visualization studio.",
+    featured: true,
     description:
-      "A premium marketing website for an immersive VR and architectural visualization studio, built around scroll-driven storytelling, glassmorphism, image-sequence canvas animation, and ultra-smooth motion design.",
+      "Scrolling moves visitors through an architectural walkthrough. I tied the scroll position to a sequence of images drawn on a canvas, then layered the studio’s content over the scene.",
     category: "Website",
     stack: [
       "Next.js 16",
@@ -239,16 +136,18 @@ export const projects: Project[] = [
       "Lenis",
       "TypeScript",
     ],
-    impact: "Immersive live marketing website",
     liveUrl: "https://next-frame-3-d.vercel.app",
     liveLabel: "Live demo",
-    githubUrl: "https://github.com/Abhishek-dev69/NextFrame_3D",
-    imageLabel: "Immersive 3D studio website with cinematic scroll interactions",
+    githubUrl: "https://github.com/Abhishek-dev3014/NextFrame_3D",
+    imageLabel: "VR headset from the NextFramee studio site",
   },
   {
     title: "Expense Tracker AI",
+    visual: "expenses",
+    summary: "Personal finance dashboards with AI-assisted expense insights.",
+    featured: true,
     description:
-      "A full-stack personal finance platform with dashboards for transactions, budgets, goals, reports, recurring payments, split requests, and AI-assisted insights powered by a separate FastAPI + scikit-learn prediction service.",
+      "The dashboard brings transactions, goals, recurring payments, and shared expenses together. A separate FastAPI service runs the scikit-learn model that helps categorize spending.",
     category: "AI/ML",
     stack: [
       "React",
@@ -259,63 +158,129 @@ export const projects: Project[] = [
       "FastAPI",
       "scikit-learn",
     ],
-    impact: "AI-assisted finance dashboard",
     liveUrl: "https://expense-tracker-beryl-delta.vercel.app",
     liveLabel: "Live demo",
-    githubUrl: "https://github.com/Abhishek-dev69/Expense-Tracker",
-    imageLabel: "Finance dashboard with analytics, reports, and AI-driven categorization",
+    githubUrl: "https://github.com/Abhishek-dev3014/Expense-Tracker",
+    imageLabel: "Illustration of a balance chart with sample data",
   },
   {
     title: "HR Workflow Designer",
+    visual: "workflow",
+    summary: "A drag-and-drop editor for building and testing HR workflows.",
+    featured: true,
     description:
-      "A browser-based workflow builder for HR operations with a drag-and-drop canvas, typed node configuration, validation, simulation, autosave, and JSON import/export.",
+      "HR teams can connect steps on a canvas, configure each step, and simulate the sequence before using it. The editor validates the flow, saves drafts automatically, and supports JSON import and export.",
     category: "Website",
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "React Flow"],
-    impact: "Visual workflow builder with simulation",
     liveUrl: "https://tredence-omega.vercel.app/",
     liveLabel: "Live demo",
-    githubUrl: "https://github.com/Abhishek-dev69/Tredence",
-    imageLabel: "Visual workflow editor with simulation sandbox",
+    githubUrl: "https://github.com/Abhishek-dev3014/Tredence",
+    imageLabel: "Example onboarding workflow from new hire to welcome email",
+  },
+  {
+    title: "UTSAV Web Platform",
+    visual: "utsav-web",
+    summary: "A shared workspace for event planners, vendors, and administrators.",
+    description:
+      "Planners, vendors, and administrators each get a dashboard for their part of an event. They can coordinate services, track inventory and payments, and generate PDF quotations.",
+    category: "Website",
+    stack: [
+      "Next.js 14",
+      "TypeScript",
+      "Supabase",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Zustand",
+    ],
+    liveUrl: "https://utsav-web-zeta.vercel.app/",
+    liveLabel: "Live demo",
+    imageLabel: "UTSAV branding over a wedding venue",
+  },
+  {
+    title: "UTSAV Vendor Android",
+    visual: "vendor-android",
+    summary: "Manage event requests, update inventory, and chat with clients on Android.",
+    description:
+      "Vendors can respond to new requests, check which inventory is available, and update their portfolios. React Native screens bring venue details, payment tracking, and real-time chat together.",
+    category: "Android App",
+    stack: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Supabase",
+      "React Navigation",
+      "Expo Notifications",
+    ],
+    liveUrl: "https://play.google.com/store/apps/details?id=com.utsav.vendor&pcampaignid=web_share",
+    liveLabel: "Play Store",
+    imageLabel: "Payments and services screens in UTSAV Vendor for Android",
   },
   {
     title: "Car Rental Fullstack",
+    visual: "car-rental",
+    summary: "A marketplace for booking cars and managing rental listings.",
     description:
-      "A MERN-based car rental marketplace where users can browse and book cars while owners manage listings through a responsive full stack web experience.",
+      "Renters browse cars and make bookings. Owners manage their listings in the same marketplace, with a React interface backed by Express and MongoDB.",
     category: "Website",
     stack: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB", "REST API"],
-    impact: "Live MERN marketplace",
     liveUrl: "https://car-rental-website-eta-eight.vercel.app/",
     liveLabel: "Live demo",
-    githubUrl: "https://github.com/Abhishek-dev69/CarRental-fullstack",
-    imageLabel: "Car rental marketplace with booking and owner flows",
+    githubUrl: "https://github.com/Abhishek-dev3014/CarRental-fullstack",
+    imageLabel: "Silver sedan from the rental marketplace",
+  },
+  {
+    title: "UTSAV Vendor iOS",
+    visual: "vendor",
+    summary: "A workspace for event vendors to manage leads, bookings, and payments.",
+    description:
+      "Vendors can turn an incoming lead into an event, review inventory, and track payments. The iOS app also lets them share a portfolio and chat with planners.",
+    category: "iOS App",
+    stack: ["Swift", "UIKit", "Supabase", "Storyboard", "Vendor Operations"],
+    liveUrl: "https://apps.apple.com/in/app/utsavvendor/id6759786273",
+    liveLabel: "App Store",
+    imageLabel: "UTSAV Vendor dashboard and inventory screens on iOS",
   },
   {
     title: "Unauthorized Drone Detection",
+    visual: "drone",
+    summary: "A computer vision model that identifies drones in images.",
     description:
-      "A computer vision project using trained YOLOv8 assets and labeled drone imagery to detect unauthorized drones, with reusable dataset metadata and inference-ready weights.",
+      "The detector uses YOLOv8 and labeled drone imagery. The repository includes dataset metadata and trained weights so the model can run on new images.",
     category: "AI/ML",
     stack: ["Python", "YOLOv8", "Roboflow", "Computer Vision", "Model Inference"],
-    impact: "Computer vision model assets",
-    githubUrl: "https://github.com/Abhishek-dev69/Unauthorized-Drone-Detection",
-    imageLabel: "Drone detection model assets and test inference setup",
+    githubUrl: "https://github.com/Abhishek-dev3014/Unauthorized-Drone-Detection",
+    imageLabel: "Illustration of a drone inside a detection box",
+  },
+  {
+    title: "UTSAV Planner Android",
+    visual: "planner-android",
+    summary: "Plan events, compare vendors, and track payments on Android.",
+    description:
+      "The Android planner brings vendor selection, venue details, budgets, and payments into an event dashboard. I used Expo for push notifications and React Query to manage data from Supabase.",
+    category: "Android App",
+    stack: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Supabase",
+      "React Query",
+      "NativeWind",
+    ],
+    liveUrl:
+      "https://play.google.com/store/apps/details?id=com.utsavplanner.app&pcampaignid=web_share",
+    liveLabel: "Play Store",
+    imageLabel: "Payment tracking screen in UTSAV Planner for Android",
   },
   {
     title: "Productivity Dashboard UI",
+    visual: "productivity",
+    summary: "A UIKit dashboard with reusable components for light and dark modes.",
     description:
-      "A polished UIKit productivity dashboard for iOS with dynamic dark and light mode support, reusable components, premium cards, and clean programmatic layout work.",
+      "I built a dashboard in UIKit with reusable views and programmatic Auto Layout. Dynamic colors let the same components respond to light and dark mode changes.",
     category: "iOS App",
     stack: ["Swift", "UIKit", "Auto Layout", "Core Animation", "Dynamic UIColor"],
-    impact: "Polished native UI system",
     githubUrl:
-      "https://github.com/Abhishek-dev69/UIKIT-Learning-Dark-Mode-and-Light-Mode-",
-    imageLabel: "iOS productivity dashboard with premium visual system",
+      "https://github.com/Abhishek-dev3014/UIKIT-Learning-Dark-Mode-and-Light-Mode-",
+    imageLabel: "Illustration of a task list in light and dark mode",
   },
-];
-
-export const contactLinks = [
-  { label: "Email", href: `mailto:${siteConfig.email}` },
-  { label: "Phone", href: "tel:+917046833865" },
-  { label: "GitHub", href: siteConfig.github },
-  { label: "LinkedIn", href: siteConfig.linkedin },
-  { label: "Resume", href: siteConfig.resumeHref },
 ];

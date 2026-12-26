@@ -1,76 +1,46 @@
 import type { Metadata } from "next";
-import { ButtonLink } from "@/components/button-link";
+import { ArrowUpRight, Download } from "lucide-react";
 import { Container } from "@/components/container";
-import { SectionHeading } from "@/components/section-heading";
-import { contactLinks, siteConfig } from "@/data/site";
+import { CopyEmail, LocalTime } from "@/components/connect";
+import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Get in touch with ${siteConfig.name} for mobile development, full-stack roles, freelance work, or collaborations.`,
+  description: `Contact ${siteConfig.name} about mobile and full-stack development opportunities.`,
 };
 
 export default function ContactPage() {
   return (
-    <section className="page-hero">
-      <Container>
-        <div className="contact-page-grid">
-          <div>
-            <SectionHeading
-              eyebrow="Let’s work together"
-              title="Have a role, product, or difficult workflow worth solving?"
-              description="I’m open to mobile development roles, full-stack opportunities, freelance projects, and thoughtful product collaborations."
-            />
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={`mailto:${siteConfig.email}`}>
-                Send an email
-                <span aria-hidden="true">↗</span>
-              </ButtonLink>
-              <ButtonLink href={siteConfig.resumeHref} variant="secondary" download>
-                Download resume
-              </ButtonLink>
-            </div>
-          </div>
-
-          <div className="contact-details">
-            <div className="contact-primary">
-              <p className="eyebrow">Best way to reach me</p>
-              <a href={`mailto:${siteConfig.email}`} className="contact-email">
-                {siteConfig.email}
-              </a>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-muted">
-                Include a little context about the role or project, your timeline, and what
-                you would like me to help build.
-              </p>
-            </div>
-
-            <dl className="contact-meta">
-              <div>
-                <dt>Phone</dt>
-                <dd><a href="tel:+917046833865">{siteConfig.phone}</a></dd>
-              </div>
-              <div>
-                <dt>Location</dt>
-                <dd>India · Open to remote</dd>
-              </div>
-              <div>
-                <dt>Availability</dt>
-                <dd>Mobile + full-stack opportunities</dd>
-              </div>
-            </dl>
-
-            <div className="contact-socials" aria-label="Social links">
-              {contactLinks
-                .filter((link) => ["GitHub", "LinkedIn"].includes(link.label))
-                .map((link) => (
-                  <a key={link.label} href={link.href} target="_blank" rel="noreferrer">
-                    <span>{link.label}</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                ))}
-            </div>
+    <Container className="page contact-page">
+      <p className="availability">Available for work</p>
+      <h1>Let’s talk<span className="period" /></h1>
+      <div className="profile">
+        <div>
+          <p>Have a role or project in mind? I’m open to mobile and full-stack development opportunities, including remote work.</p>
+          <div className="actions">
+            <a href={`mailto:${siteConfig.email}`} className="button primary">Email me <ArrowUpRight size={18} /></a>
+            <a href={siteConfig.resumeHref} className="button secondary" download>Resume <Download size={18} /></a>
           </div>
         </div>
-      </Container>
-    </section>
+        <dl className="contact-details">
+          <div>
+            <dt>Email</dt>
+            <dd className="email-line"><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a><CopyEmail /></dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd><a href={`tel:${siteConfig.phone.replaceAll(" ", "")}`}>{siteConfig.phone}</a></dd>
+          </div>
+          <div><dt>Local time</dt><dd><LocalTime /></dd></div>
+          <div>
+            <dt>Social</dt>
+            <dd>
+              <a href={siteConfig.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16}/></a>
+              <a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16}/></a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </Container>
   );
 }

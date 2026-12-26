@@ -1,55 +1,48 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { Search } from "lucide-react";
 import type { Project } from "@/data/site";
-import { ProjectCard } from "@/components/project-card";
+import { ProjectCard } from "./project-card";
 
-type ProjectsGalleryProps = {
-  projects: Project[];
-};
-
-const categoryOrder = ["All", "Website", "Android App", "iOS App", "AI/ML"];
-
-export function ProjectsGallery({ projects }: ProjectsGalleryProps) {
-  const categories = useMemo(() => {
-    const availableCategories = new Set(projects.map((project) => project.category));
-
-    return categoryOrder.filter(
-      (category) => category === "All" || availableCategories.has(category),
-    );
-  }, [projects]);
-  const [activeCategory, setActiveCategory] = useState("All");
-
-  const visibleProjects =
-    activeCategory === "All"
-      ? projects
-      : projects.filter((project) => project.category === activeCategory);
+export function ProjectsGallery({ projects }: { projects: Project[] }) {
+  const [category, setCategory] = useState("All");
+  const [query, setQuery] = useState("");
+  const categories = ["All", "iOS", "Android", "Web", "AI/ML"];
+  const matches = projects.filter((project) => {
+    if (category !== "All" && !project.category.startsWith(category)) return false;
+    const text = [project.title, project.category, project.summary, ...project.stack].join(" ").toLowerCase();
+    return text.includes(query.toLowerCase().trim());
+  });
 
   return (
-    <div className="space-y-8">
-      <div className="project-filters" role="group" aria-label="Filter projects by category">
-        {categories.map((category) => {
-          const active = category === activeCategory;
-
-          return (
-            <button
-              key={category}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setActiveCategory(category)}
-              className={`project-filter ${active ? "project-filter-active" : ""}`}
-            >
-              {category}
+    <>
+      <div className="tools">
+        <div className="filters" role="group" aria-label="Filter projects">
+          {categories.map((label) => (
+            <button key={label} aria-pressed={category === label} onClick={() => setCategory(label)}>
+              {label}
             </button>
-          );
-        })}
+          ))}
+        </div>
+        <label className="search">
+          <Search size={18} />
+          <input type="search" value={query} placeholder="Search projects or tech" aria-label="Search projects or technology"
+            onChange={(event) => setQuery(event.target.value)} />
+        </label>
       </div>
-
-      <div className="grid gap-5 md:grid-cols-2">
-        {visibleProjects.map((project, index) => (
-          <ProjectCard key={project.title} project={project} index={index} />
-        ))}
-      </div>
-    </div>
+      <h2 className="sr-only">Project results</h2>
+      <span className="sr-only" role="status">{matches.length} projects found</span>
+      {matches.length ? (
+        <div className="project-grid">
+          {matches.map((project) => <ProjectCard key={project.title} project={project} />)}
+        </div>
+      ) : (
+        <div className="empty">
+          <p>No projects match your filters.</p>
+          <button className="button secondary" onClick={() => { setCategory("All"); setQuery(""); }}>Reset filters</button>
+        </div>
+      )}
+    </>
   );
 }

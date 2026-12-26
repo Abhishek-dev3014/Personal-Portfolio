@@ -1,27 +1,26 @@
-# Modern Portfolio
+# Abhishek Singh’s portfolio
 
-A polished personal portfolio starter built with Next.js, TypeScript, and Tailwind CSS.
+A Next.js and TypeScript site for mobile, web, and machine learning projects. See the [ten design references and visual sources](docs/design-research.md) for the redesign.
 
-## Run locally
+## Local development
 
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [localhost:3000](http://localhost:3000).
 
 ## Production checks
 
-```bash
+```sh
 npm run typecheck
 npm run build
+npm start
 ```
 
-## Customize next
+## Updating the portfolio
 
-- Update placeholder identity and links in `data/site.ts`
-- Replace `public/resume.pdf` with your resume
-- Replace project copy and URLs in `data/site.ts`
-- Update `siteConfig.domain` for correct SEO metadata
-- Replace `public/og-image.svg` and `public/favicon.svg` if needed
+- Edit [data/site.ts](data/site.ts) for contact details, skills, work history, and projects. Set `featured: true` to include a project on the homepage. The list order determines display order.
+- Choose a preview in [ProjectVisual](components/project-visual.tsx) and place new product artwork in [public/projects](public/projects).
+- Keep [the résumé](public/resume.pdf), [social preview](public/og-image.png), and `siteConfig.domain` in sync with the public deployment.
