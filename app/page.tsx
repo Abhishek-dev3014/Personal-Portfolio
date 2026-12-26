@@ -1,9 +1,9 @@
-import Image from "next/image";
+import { HeroArt } from "@/components/hero-art";
 import { ArrowDown, Download } from "lucide-react";
 import { Container } from "@/components/container";
 import { LocalTime, SocialLinks } from "@/components/connect";
 import { ExperienceList } from "@/components/experience-list";
-import { ProjectCard } from "@/components/project-card";
+import { ProjectGrid } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import { SkillsGrid } from "@/components/skills-grid";
 import { experience, projects, siteConfig } from "@/data/site";
@@ -16,7 +16,10 @@ export default function HomePage() {
         <Container>
           <div className="intro">
             <p className="availability">Available for work</p>
-            <h1>{first} <br />{last}<span className="period" /></h1>
+            <h1>
+              <span className="name-line">{first}</span>{" "}
+              <span className="name-line">{last}<span className="period" /></span>
+            </h1>
             <p className="role">{siteConfig.title}</p>
             <div className="actions">
               <a className="button primary" href="#projects">View projects <ArrowDown size={18} /></a>
@@ -28,19 +31,13 @@ export default function HomePage() {
             </div>
           </div>
         </Container>
-        <div className="hero-art" aria-hidden="true">
-          <Image src="/himalayas.webp" width={1536} height={1024} alt="" unoptimized preload />
-        </div>
+        <HeroArt />
       </section>
 
       <Container>
         <section id="projects" className="section">
           <SectionHeading title="Selected work" link="All projects" href="/projects" />
-          <div className="project-grid">
-            {projects.filter((project) => project.featured).map((project) => (
-              <ProjectCard key={project.title} project={project} />
-            ))}
-          </div>
+          <ProjectGrid projects={projects.filter((project) => project.featured)} />
         </section>
         <section id="experience" className="section">
           <SectionHeading title="Experience" link="Full experience" href="/experience" />

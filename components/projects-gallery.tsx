@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
 import type { Project } from "@/data/site";
-import { ProjectCard } from "./project-card";
+import { ProjectGrid } from "./project-card";
 
 export function ProjectsGallery({ projects }: { projects: Project[] }) {
   const [category, setCategory] = useState("All");
@@ -34,9 +34,7 @@ export function ProjectsGallery({ projects }: { projects: Project[] }) {
       <h2 className="sr-only">Project results</h2>
       <span className="sr-only" role="status">{matches.length} projects found</span>
       {matches.length ? (
-        <div className="project-grid">
-          {matches.map((project) => <ProjectCard key={project.title} project={project} />)}
-        </div>
+        <ProjectGrid key={category} projects={matches} />
       ) : (
         <div className="empty">
           <p>No projects match your filters.</p>

@@ -1,0 +1,286 @@
+:root {
+  --glide: cubic-bezier(.16, 1, .3, 1);
+  --spring: cubic-bezier(.25, 1.5, .45, 1);
+}
+
+.scroll-progress {
+  position: absolute;
+  height: 2px;
+  inset: auto 0 0;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* The orbital marks use the illustration's original coordinates. */
+.name-line { display: block; }
+.landscape { position: relative; }
+.sun-orbit { position: absolute; inset: 0; color: var(--accent); stroke-width: 1.65; }
+.solar-arc { opacity: .52; }
+.solar-ticks { stroke-width: 6; opacity: .65; }
+.satellite { transform-origin: 0 0; transform: rotate(var(--orbit, 0deg)); }
+.solar-switch {
+  position: absolute;
+  width: 23%;
+  height: 15%;
+  min-height: 44px;
+  top: 7%;
+  left: 55%;
+  border-radius: 50%;
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+.solar-switch:focus-visible { outline-color: var(--ink); outline-offset: 0; }
+.solar-switch svg { width: clamp(22px, 2.1vw, 32px); height: auto; opacity: 0; }
+.solar-switch:focus-visible svg { opacity: 1; }
+[data-theme="dark"] .sun-orbit { color: #ff783e; }
+
+@media (hover: hover) and (pointer: fine) {
+  .solar-switch:hover svg { opacity: 1; }
+  .solar-switch:hover + .sun-orbit .solar-ticks { stroke-width: 14; }
+  .solar-switch:hover + .sun-orbit .solar-arc { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(23px); }
+  }
+  @keyframes title-in {
+    from { opacity: .08; clip-path: inset(0 -10% 100% -10%); transform: translateY(.52em); }
+    to { opacity: 1; clip-path: inset(-25% -10% -30% -10%); transform: none; }
+  }
+  @keyframes land {
+    0% { transform: translateY(-1.1em) scale(.55); opacity: 0; }
+    56% { transform: translateY(0) scale(1.16,.86); opacity: 1; }
+    75% { transform: translateY(-.13em) scale(.97,1.05); }
+    90% { transform: translateY(0) scale(1.05,.97); }
+  }
+  @keyframes beacon {
+    from { outline: 1px solid var(--green); outline-offset: 1px; }
+    to { outline: 1px solid transparent; outline-offset: 10px; }
+  }
+  @keyframes ink {
+    from { opacity: .15; translate: 0 4%; }
+  }
+  @keyframes trace {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes orbit-in {
+    from { rotate: -36deg; opacity: 0; }
+  }
+  .name-line { animation: title-in .78s var(--glide) backwards; }
+  .name-line + .name-line { animation-delay: .09s; }
+  .intro .period, .page h1 .period { animation: land .62s .42s both; }
+  .availability::before { animation: beacon 1.8s .7s 2 ease-out; }
+  .role, .intro .actions, .hero-meta { animation: rise .69s .19s var(--glide) backwards; }
+  .intro .actions { animation-delay: .26s; }
+  .hero-meta { animation-delay: .32s; }
+  .landscape { animation: ink 1.05s var(--glide) backwards; transform: translateY(var(--drift, 0px)); }
+  .solar-arc { stroke-dasharray: 1; animation: trace 1.25s .14s var(--glide) backwards; }
+  .satellite { animation: orbit-in 1.1s .14s var(--glide) backwards; }
+  .solar-ticks { animation: ink .85s .26s backwards; transition: stroke-width .4s var(--spring); }
+  .solar-switch svg { transform: rotate(-45deg) scale(.5); transition: transform .38s var(--spring), opacity .24s; }
+  .solar-switch:is(:hover,:focus-visible) svg { transform: none; }
+  .solar-switch + .sun-orbit .satellite { transition: rotate .65s var(--glide); }
+  .solar-switch:is(:hover,:focus-visible) + .sun-orbit .satellite { rotate: 23deg; }
+
+  /* Route and scroll entrances have no resting hidden state. */
+  .page h1 { animation: title-in .64s var(--glide) backwards; }
+  .tools, .bio, .contact-page .profile { animation: rise .56s .08s var(--glide) backwards; }
+  .in-view { animation: rise .62s var(--glide) backwards; }
+  .in-view:focus-within { opacity: 1 !important; transform: none !important; }
+  .section-heading.in-view .star { animation: unfurl .82s var(--glide); }
+  @keyframes unfurl {
+    from { rotate: -105deg; scale: .5; }
+  }
+  .project-card.in-view:nth-child(even) { animation-delay: .07s; }
+  .experience-list .in-view:nth-child(2), .skills .in-view:nth-child(2) { animation-delay: .045s; }
+  .experience-list .in-view:nth-child(3), .skills .in-view:nth-child(3) { animation-delay: .09s; }
+  .skills .in-view:nth-child(4) { animation-delay: .135s; }
+  .skills .in-view:nth-child(5) { animation-delay: .18s; }
+
+  /* Animated strokes and depth for the individual project previews. */
+  @keyframes phone-in {
+    from { translate: 0 18%; }
+  }
+  @keyframes node-in {
+    from { translate: 0 -20%; opacity: 0; scale: .93; }
+  }
+  @keyframes frame-in {
+    from { scale: 1.1; }
+  }
+  :is(.in-view, .slide) .phone { animation: phone-in .85s var(--glide) backwards; }
+  :is(.in-view, .slide) .phone + .phone { animation-delay: .12s; }
+  :is(.in-view, .slide) .cover { animation: frame-in 1s var(--glide) backwards; }
+  :is(.in-view, .slide) .finance-preview svg path:last-child {
+    stroke-dasharray: 1;
+    animation: trace 1.24s .12s ease-in-out backwards;
+  }
+  :is(.in-view, .slide) .flow-preview span { animation: node-in .46s var(--glide) backwards; }
+  :is(.in-view, .slide) .flow-preview span:nth-child(2) { animation-delay: .13s; }
+  :is(.in-view, .slide) .flow-preview span:last-child { animation-delay: .26s; }
+  .disclosure { transition: rotate .42s var(--glide), background-color .2s, color .2s; }
+  details[open] .disclosure { rotate: 180deg; }
+  details[open] .job-description { animation: enter .3s ease-out; }
+  @supports (interpolate-size: allow-keywords) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      height: 0;
+      transition: height .36s var(--glide), content-visibility .36s allow-discrete;
+    }
+    details[open]::details-content { height: auto; }
+  }
+  .mobile-nav:not([hidden]) a { animation: enter .3s var(--glide) backwards; }
+  .mobile-nav a:nth-child(2) { animation-delay: .035s; }
+  .mobile-nav a:nth-child(3) { animation-delay: .07s; }
+  .mobile-nav a:nth-child(4) { animation-delay: .105s; }
+  .mobile-nav a:nth-child(5) { animation-delay: .14s; }
+  .mobile-nav a:nth-child(6) { animation-delay: .175s; }
+  .filters button:active, .social-links a:active { transform: scale(.93); }
+  .wordmark:hover .period { animation: land .5s ease-out; }
+  .button:hover :is(.lucide-arrow-down, .lucide-download) { transform: translateY(3px); }
+}
+
+@media (max-width: 760px) {
+  .icon-button, .social-links a { min-width: 44px; min-height: 44px; }
+  .filters button, .talk { min-height: 44px; }
+  .search input { font-size: 16px; min-width: 0; }
+  .mobile-nav { overscroll-behavior: contain; }
+}
+
+/* Keep the hit area stationary while the artwork tips towards the pointer. */
+.project-frame { position: relative; border-radius: 18px; }
+.view-mark { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-frame {
+    transform: perspective(950px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform .35s var(--glide);
+  }
+  .project-frame::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--hot-x, 50%) var(--hot-y, 50%), #ffffff26, transparent 48%);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .view-mark {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    background: var(--accent);
+    color: #151514;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(.55) rotate(-32deg);
+    transition: transform .35s var(--spring), opacity .25s;
+  }
+  .project-card:has(button:is(:hover, :focus-visible)) .view-mark { opacity: 1; transform: none; }
+  .project-card:has(button:hover) .project-frame::before { opacity: 1; }
+  .project-card:has(button:is(:hover, :focus-visible)) .preview { transform: scale(1.055); }
+}
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .project-frame { transition: scale .24s var(--glide); }
+  .project-card:active .project-frame { scale: .98; }
+}
+
+/* The project toolbar stays within reach even on short landscape screens. */
+.project-dialog[open] { display: flex; flex-direction: column; }
+.viewer-toolbar { display: flex; gap: 6px; padding: 7px 12px; align-items: center; }
+.viewer-toolbar button { width: 44px; height: 44px; }
+.viewer-count { font: 500 13px var(--font-geist-mono), monospace; }
+.viewer-toolbar .close { margin-left: auto; background-color: var(--quiet); }
+.viewer-toolbar .close:hover { background-color: var(--ink); color: var(--paper); }
+.viewer-body { overscroll-behavior: contain; overflow-y: auto; overflow-x: hidden; }
+.viewer-body:focus-visible { outline-offset: -4px; }
+.swipe-zone[data-draggable="true"] {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+.swipe-zone[data-draggable="true"]:active { cursor: grabbing; }
+.swipe-zone .visual { pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-dialog { --lift: 30px; }
+  .project-dialog[open] { animation: open-viewer .42s var(--glide); }
+  .project-dialog[open]::backdrop { animation: shade .24s ease-out; }
+  @keyframes open-viewer {
+    from { opacity: .16; transform: translateY(var(--lift)) scale(.96); }
+  }
+  @keyframes shade { from { opacity: 0; } }
+  .swipe-zone { transform: translateX(var(--drag, 0px)); transition: transform .24s var(--glide); }
+  .swipe-zone:active { transition: none; }
+  .slide[data-direction="1"] { --slide: 18%; }
+  .slide[data-direction="-1"] { --slide: -18%; }
+  .slide:not([data-direction="0"]) { animation: slide-in .4s var(--glide); }
+  .slide .project-details { animation: rise .4s .045s var(--glide) backwards; }
+  @keyframes slide-in { from { opacity: .22; transform: translateX(var(--slide)); } }
+}
+
+@media (max-width: 650px) {
+  .project-dialog {
+    --lift: 40%;
+    margin: auto 0 0;
+    max-width: none;
+    max-height: 93dvh;
+    border-radius: 22px 22px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .viewer-body { padding-bottom: 8px; }
+  .project-details { padding-inline: min(5.7vw, 28px); }
+  .project-details h2 { font-size: clamp(26px, 7.6vw, 36px); }
+  .tags { margin-block: 18px 24px; }
+}
+
+.viewer-toolbar .icon-button:focus-visible { outline-offset: -3px; }
+@media (max-height: 500px) and (min-width: 520px) {
+  .project-dialog { max-width: 94vw; margin: auto; border-radius: 16px; }
+  .viewer-toolbar { padding-block: 2px; }
+  .slide { display: grid; grid-template-columns: 43% minmax(0, 1fr); align-items: start; }
+  .swipe-zone { position: sticky; top: 0; }
+  .project-dialog .visual { aspect-ratio: 1.45; }
+  .project-details { padding: 8px 18px 20px; }
+  .project-details h2 { font-size: 24px; margin-block: 5px 10px; }
+  .project-details > p:not(.eyebrow) { font-size: 14px; line-height: 1.5; }
+  .tags { margin-block: 14px; }
+  .project-details .button { min-height: 44px; padding-inline: 11px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Scroll-linked accents stay on the compositor and reverse on the way up. */
+    .section-heading.in-view .star {
+      animation: turn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes turn { from { rotate: -90deg; } to { rotate: 90deg; } }
+    .contact-invite h2 a { position: relative; view-timeline-name: --invite; }
+    .contact-invite h2 a::after {
+      position: absolute;
+      content: "";
+      inset: auto 0 -.08em;
+      height: .03em;
+      border-radius: 4px;
+      background: var(--accent);
+      transform-origin: left;
+      animation: underline linear both;
+      animation-timeline: --invite;
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes underline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}

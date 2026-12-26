@@ -19,7 +19,7 @@ function applyTheme() {
   }
 }
 
-function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
+export function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
   if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
     applyTheme();
     return;
@@ -95,12 +95,13 @@ export function SiteHeader() {
             {open ? <X /> : <Menu />}
           </button>
         </div>
-        <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden={!open}>
+        <nav data-lenis-prevent="" className="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden={!open}>
           {links}
           <Link href="/contact" onClick={() => setOpen(false)}>Contact <ArrowUpRight size={19} /></Link>
           <a href={siteConfig.resumeHref} download onClick={() => setOpen(false)}>Resume <Download size={19} /></a>
         </nav>
       </Container>
+      <span aria-hidden="true" className="scroll-progress" />
     </header>
   );
 }

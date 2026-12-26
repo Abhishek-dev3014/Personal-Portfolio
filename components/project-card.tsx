@@ -1,59 +1,68 @@
 "use client";
 
-import { useId, useRef } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import type { PointerEvent } from "react";
+import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/site";
+import { ProjectDialog } from "./project-dialog";
 import { ProjectVisual } from "./project-visual";
+import { revealItems } from "./motion";
 
-export function ProjectCard({ project }: { project: Project }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const titleId = useId();
+function ProjectCard({ project, open }: { project: Project; open: () => void }) {
+  const image = useRef<HTMLDivElement>(null);
+
+  function track(event: PointerEvent<HTMLElement>) {
+    const frame = image.current;
+    if (!frame || event.pointerType !== "mouse" ||
+      !matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
+
+    const bounds = frame.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+    const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+    frame.style.setProperty("--tilt-x", `${(0.5 - y) * 6}deg`);
+    frame.style.setProperty("--tilt-y", `${(x - 0.5) * 7}deg`);
+    frame.style.setProperty("--hot-x", `${x * 100}%`);
+    frame.style.setProperty("--hot-y", `${y * 100}%`);
+  }
 
   return (
-    <article className="project-card">
-      <ProjectVisual project={project} />
+    <article className="project-card" onPointerMove={track}
+      onPointerLeave={() => image.current?.removeAttribute("style")}>
+      <div ref={image} className="project-frame">
+        <ProjectVisual project={project} />
+        <span className="view-mark" aria-hidden="true"><ArrowUpRight /></span>
+      </div>
       <div className="project-title">
         <h3>
-          <button aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+          <button aria-haspopup="dialog" onClick={open}>
             {project.title} <ArrowUpRight size={23} />
           </button>
         </h3>
         <span>{project.category}</span>
       </div>
       <p>{project.summary}</p>
-
-      <dialog className="project-dialog" ref={dialog} aria-labelledby={titleId}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) dialog.current?.close();
-        }}>
-        <div>
-          <button className="close icon-button" aria-label="Close project" onClick={() => dialog.current?.close()}>
-            <X size={20} />
-          </button>
-          <ProjectVisual project={project} />
-          <div className="project-details">
-            <p className="eyebrow">{project.category}</p>
-            <h2 id={titleId}>{project.title}</h2>
-            <p>{project.description}</p>
-            <ul className="tags" aria-label="Technology stack">
-              {project.stack.map((tool) => <li key={tool}>{tool}</li>)}
-            </ul>
-            <div className="actions">
-              {project.liveUrl && (
-                <a className="button primary" href={project.liveUrl} target="_blank" rel="noreferrer">
-                  {project.liveLabel} <ArrowUpRight size={18} />
-                </a>
-              )}
-              {project.githubUrl && (
-                <a className={`button ${project.liveUrl ? "secondary" : "primary"}`}
-                  href={project.githubUrl} target="_blank" rel="noreferrer">
-                  GitHub <ArrowUpRight size={18} />
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-      </dialog>
     </article>
+  );
+}
+
+export function ProjectGrid({ projects }: { projects: Project[] }) {
+  // The native close event arrives after dismissal. A quick search can change
+  // the grid first, so keep the viewer's index and filtered list together.
+  const [viewer, setViewer] = useState<{ start: number; projects: Project[] } | null>(null);
+  const grid = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (grid.current) return revealItems(grid.current.querySelectorAll(".project-card"));
+  }, [projects]);
+
+  return (
+    <>
+      <div ref={grid} className="project-grid">
+        {projects.map((project, index) => (
+          <ProjectCard key={project.title} project={project} open={() => setViewer({ start: index, projects })} />
+        ))}
+      </div>
+      {viewer && <ProjectDialog {...viewer} onClose={() => setViewer(null)} />}
+    </>
   );
 }

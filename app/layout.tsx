@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./motion.css";
+import { Motion } from "@/components/motion";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { SiteHeader } from "@/components/site-header";
@@ -89,6 +91,7 @@ export default function RootLayout({
       </head>
       <body id="top">
         <a className="skip" href="#main-content">Skip to content</a>
+        <Motion />
         <SiteHeader />
         <main id="main-content">{children}</main>
         <SiteFooter />

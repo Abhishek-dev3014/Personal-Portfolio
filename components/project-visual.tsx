@@ -37,7 +37,7 @@ function Preview({ visual }: Pick<Project, "visual">) {
           <strong>₹48,250.00</strong>
           <svg viewBox="0 0 350 90" fill="none">
             <path d="M0 10H350M0 40H350M0 70H350" stroke="#e4e7e3" strokeDasharray="3 3" />
-            <path d="M0 72 20 68 36 74 65 51 77 56 97 37 111 45 125 40 143 57 163 52 172 42 192 45 213 28 229 31 243 18 258 24 272 18 283 25 307 13 325 18 347 4" stroke="#178257" strokeWidth="3" strokeLinejoin="round" />
+            <path pathLength="1" d="M0 72 20 68 36 74 65 51 77 56 97 37 111 45 125 40 143 57 163 52 172 42 192 45 213 28 229 31 243 18 258 24 272 18 283 25 307 13 325 18 347 4" stroke="#178257" strokeWidth="3" strokeLinejoin="round" />
           </svg>
           <div className="finance-months">Jan <span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
         </div>
