@@ -8,7 +8,7 @@ import { ProjectDialog } from "./project-dialog";
 import { ProjectVisual } from "./project-visual";
 import { revealItems } from "./motion";
 
-function ProjectCard({ project, open }: { project: Project; open: () => void }) {
+function ProjectCard({ project, open, highlight }: { project: Project; open: () => void; highlight: boolean }) {
   const image = useRef<HTMLDivElement>(null);
 
   function track(event: PointerEvent<HTMLElement>) {
@@ -26,7 +26,7 @@ function ProjectCard({ project, open }: { project: Project; open: () => void }) 
   }
 
   return (
-    <article className="project-card" onPointerMove={track}
+    <article className={highlight ? "project-card project-lead" : "project-card"} onPointerMove={track}
       onPointerLeave={() => image.current?.removeAttribute("style")}>
       <div ref={image} className="project-frame">
         <ProjectVisual project={project} />
@@ -41,11 +41,16 @@ function ProjectCard({ project, open }: { project: Project; open: () => void }) 
         <span>{project.category}</span>
       </div>
       <p>{project.summary}</p>
+      {highlight && (
+        <ul className="tags" aria-label="Key technologies">
+          {project.stack.slice(0, 4).map((tool) => <li key={tool}>{tool}</li>)}
+        </ul>
+      )}
     </article>
   );
 }
 
-export function ProjectGrid({ projects }: { projects: Project[] }) {
+export function ProjectGrid({ projects, highlightFirst = false }: { projects: Project[]; highlightFirst?: boolean }) {
   // The native close event arrives after dismissal. A quick search can change
   // the grid first, so keep the viewer's index and filtered list together.
   const [viewer, setViewer] = useState<{ start: number; projects: Project[] } | null>(null);
@@ -59,7 +64,8 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
     <>
       <div ref={grid} className="project-grid">
         {projects.map((project, index) => (
-          <ProjectCard key={project.title} project={project} open={() => setViewer({ start: index, projects })} />
+          <ProjectCard key={project.title} project={project} highlight={highlightFirst && index === 0}
+            open={() => setViewer({ start: index, projects })} />
         ))}
       </div>
       {viewer && <ProjectDialog {...viewer} onClose={() => setViewer(null)} />}

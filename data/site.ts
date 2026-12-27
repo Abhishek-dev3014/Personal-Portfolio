@@ -29,7 +29,7 @@ export const skillGroups = [
   },
   {
     title: "Backend",
-    skills: ["Node.js", "Supabase", "PostgreSQL", "MongoDB", "REST APIs"],
+    skills: ["Node.js", "Java", "Spring Boot", "Supabase", "PostgreSQL", "MongoDB", "REST APIs"],
   },
   {
     title: "UI & UX",
@@ -99,7 +99,7 @@ export type Project = {
   featured?: boolean;
   summary: string;
   visual: "planner" | "vendor" | "planner-android" | "vendor-android" | "utsav-web"
-    | "nextframee" | "expenses" | "workflow" | "car-rental" | "drone" | "productivity";
+    | "momentum" | "nextframee" | "expenses" | "workflow" | "car-rental" | "drone" | "productivity";
   liveUrl?: string;
   liveLabel?: string;
   githubUrl?: string;
@@ -107,6 +107,19 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    title: "Momentum",
+    visual: "momentum",
+    summary: "A habit tracker for setting daily targets, timing focus sessions, and reviewing progress each week.",
+    featured: true,
+    description:
+      "Set a goal like reading 20 pages a day, then log how many you actually read. I built Momentum with a React dashboard and a Spring Boot API to track these check-ins, run focus sessions, and show streaks and weekly trends.",
+    category: "Web app",
+    stack: ["React 19", "TypeScript", "Java 21", "Spring Boot", "Supabase", "PostgreSQL", "Recharts"],
+    liveUrl: "https://momentum-kohl-eight.vercel.app/welcome",
+    liveLabel: "Open Momentum",
+    imageLabel: "Momentum’s daily habit list with three of four habits completed and a 12-day streak",
+  },
   {
     title: "UTSAV Planner iOS",
     visual: "planner",

@@ -275,6 +275,21 @@ html:has(dialog[open]) { overflow: hidden; }
 .project-details h2 { margin: 9px 0 15px; font-size: clamp(32px, 3vw, 42px); }
 .tags { display: flex; gap: 7px; flex-wrap: wrap; margin: 24px 0 30px; }
 .tags li { font-size: 13px; padding-inline: 13px; min-height: 32px; }
+.project-lead .tags { display: none; }
+@media (min-width: 651px) {
+  .project-lead {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    grid-template-rows: 1fr auto 1fr;
+    column-gap: clamp(24px, 4vw, 64px);
+  }
+  .project-lead .project-frame { grid-row: 1 / 4; align-self: center; }
+  .project-lead .project-title { flex-direction: column-reverse; align-items: start; align-self: end; margin: 0 0 12px; }
+  .project-lead .project-title button { font-size: clamp(28px, 3vw, 46px); }
+  .project-lead > p { max-width: 44ch; font-size: clamp(15px, 1.25vw, 19px); }
+  .project-lead .tags { display: flex; align-self: start; margin: 22px 0 0; }
+}
 @keyframes enter { from { opacity: .7; transform: translateY(12px); } }
 
 /* Project artwork scales with the width of each preview, including inside the dialog. */
@@ -289,6 +304,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .project-dialog .visual { border-radius: 0; }
 .preview { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transition: transform .6s cubic-bezier(.2,.68,.2,1); }
 .cover { object-fit: cover; }
+.momentum { background: #fbf9f2; }
+.momentum .cover { object-fit: contain; }
 .planner { background: linear-gradient(135deg, #e1dafa, #c3b7ef 60%, #afa1e0); }
 .vendor { background: linear-gradient(155deg, #5739b7, #281761); }
 .vendor-android { background: linear-gradient(135deg, #fae0d2, #f8c2ab); }

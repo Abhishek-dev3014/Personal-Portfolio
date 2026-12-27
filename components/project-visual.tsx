@@ -18,6 +18,7 @@ function Preview({ visual }: Pick<Project, "visual">) {
           <Image src={`/projects/${image}.webp`} alt="" unoptimized width={580} height={visual === "vendor-android" ? 1294 : 1256} />
         </div>
       ));
+    case "momentum":
     case "utsav-web":
     case "nextframee":
     case "car-rental":
@@ -25,7 +26,7 @@ function Preview({ visual }: Pick<Project, "visual">) {
       return (
         <>
           <Image className="cover" src={`/projects/${visual}.webp`} alt="" unoptimized fill
-            loading={visual === "nextframee" ? "eager" : "lazy"} />
+            loading={visual === "momentum" || visual === "nextframee" ? "eager" : "lazy"} />
           {visual === "utsav-web" && <span className="utsav-type">UTSAV</span>}
         </>
       );

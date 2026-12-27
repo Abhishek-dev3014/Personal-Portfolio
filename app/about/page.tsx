@@ -25,8 +25,9 @@ export default function AboutPage() {
             a vendor manages leads, inventory, and payments for the same event.
           </p>
           <p>
-            On the web, my five live projects range from a visual editor for HR teams
-            to a studio site that lets you explore architecture as you scroll. I also
+            I built Momentum to help people track daily habits and see their progress
+            week by week. My other web projects include a visual editor for HR teams
+            and a studio site that lets you explore architecture as you scroll. I also
             experiment with computer vision and tools for personal finance.
           </p>
           <div className="actions">

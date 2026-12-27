@@ -37,7 +37,7 @@ export default function HomePage() {
       <Container>
         <section id="projects" className="section">
           <SectionHeading title="Selected work" link="All projects" href="/projects" />
-          <ProjectGrid projects={projects.filter((project) => project.featured)} />
+          <ProjectGrid projects={projects.filter((project) => project.featured)} highlightFirst />
         </section>
         <section id="experience" className="section">
           <SectionHeading title="Experience" link="Full experience" href="/experience" />
